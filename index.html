@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0912">
+<title>عيد ميلاد سعيد</title>
+<meta name="description" content="عد تنازلي لعيد الميلاد — كل يوم مفاجأة جديدة">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow glow-a" aria-hidden="true"></div>
+<div class="glow glow-b" aria-hidden="true"></div>
+
+<main class="wrap">
+  <header class="hero">
+    <p class="eyebrow" id="eyebrow">عد تنازلي</p>
+    <h1 class="title" id="heroTitle">عيد ميلاد سعيد</h1>
+    <p class="subtitle" id="heroSubtitle"></p>
+  </header>
+
+  <section class="countdown" id="countdown" aria-label="العد التنازلي">
+    <span class="num" id="cdDays">0</span>
+    <span class="lbl" id="cdLabel">يوم على عيد الميلاد</span>
+  </section>
+
+  <p class="next-line" id="nextLine"></p>
+  <p class="error" id="errorBox" hidden></p>
+
+  <section class="days-head">
+    <h2>المفاجآت</h2>
+    <p class="hint" id="daysHint"></p>
+  </section>
+
+  <section class="grid" id="grid"></section>
+
+  <footer class="foot">
+    <p id="footNote"></p>
+  </footer>
+</main>
+
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
