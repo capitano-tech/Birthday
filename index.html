@@ -2,46 +2,104 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0c0912">
-<title>عيد ميلاد سعيد</title>
-<meta name="description" content="عد تنازلي لعيد الميلاد — كل يوم مفاجأة جديدة">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='88'%3E%F0%9F%8E%81%3C/text%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملف رقم ١٦ — محكمة الأيام</title>
+<meta name="description" content="ملف قضية مفتوح كل يوم بمستند جديد، والنطق بالحكم يوم ١٦ يناير.">
+<meta name="theme-color" content="#0d0b09">
+<meta property="og:title" content="ملف رقم ١٦ — محكمة الأيام">
+<meta property="og:description" content="مستند كل يوم، والنطق بالحكم يوم ١٦ يناير.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="glow glow-a" aria-hidden="true"></div>
-<div class="glow glow-b" aria-hidden="true"></div>
 
-<main class="wrap">
-  <header class="hero">
-    <p class="eyebrow" id="eyebrow">عد تنازلي</p>
-    <h1 class="title" id="heroTitle">عيد ميلاد سعيد</h1>
-    <p class="subtitle" id="heroSubtitle"></p>
-  </header>
+<div class="desk">
+  <main class="file" id="file">
 
-  <section class="countdown" id="countdown" aria-label="العد التنازلي">
-    <span class="num" id="cdDays">0</span>
-    <span class="lbl" id="cdLabel">يوم على عيد الميلاد</span>
-  </section>
+    <p class="confidential">ملف سرّي — للعرض على المدعى عليها فقط</p>
 
-  <p class="next-line" id="nextLine"></p>
-  <p class="error" id="errorBox" hidden></p>
+    <header class="head">
+      <div class="emblem" aria-hidden="true">
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 13v39"/>
+          <path d="M24 52h16"/>
+          <path d="M22 52c0-2.5 4.5-3.4 10-3.4s10 .9 10 3.4"/>
+          <path d="M13 19h38"/>
+          <circle cx="32" cy="11" r="2.6"/>
+          <path d="M13 19v4M51 19v4"/>
+          <path d="M5 34a8 8 0 0 0 16 0z"/>
+          <path d="M43 34a8 8 0 0 0 16 0z"/>
+        </svg>
+      </div>
 
-  <section class="days-head">
-    <h2>المفاجآت</h2>
-    <p class="hint" id="daysHint"></p>
-  </section>
+      <p class="head__kicker">باسم الصداقة</p>
+      <h1 class="head__court">محكمة الأيام</h1>
+      <p class="head__circuit">الدائرة السادسة عشرة · دائرة الصداقة والقضايا الودّية</p>
 
-  <section class="grid" id="grid"></section>
+      <div class="rule" aria-hidden="true"><i></i></div>
 
-  <footer class="foot">
-    <p id="footNote"></p>
-  </footer>
-</main>
+      <dl class="meta">
+        <div><dt>رقم القضية</dt><dd id="caseNo">—</dd></div>
+        <div><dt>تاريخ القيد</dt><dd id="filedOn">—</dd></div>
+        <div><dt>جلسة النطق</dt><dd id="sessionOn">—</dd></div>
+      </dl>
+    </header>
+
+    <section class="parties" aria-label="أطراف الدعوى">
+      <div class="party">
+        <span class="party__role">المدعي</span>
+        <span class="party__name" id="plaintiff">—</span>
+        <span class="party__cap">بصفته: صاحب الملف</span>
+      </div>
+      <div class="party">
+        <span class="party__role">المدعى عليها</span>
+        <span class="party__name" id="defendant">حضرة المحامية</span>
+        <span class="party__cap">بصفتها: اللي القضية معمولة عشانها</span>
+      </div>
+      <p class="subject"><span>موضوع الدعوى</span> إثبات وقوع الضحك، وإلزام المدعى عليها بالسعادة</p>
+    </section>
+
+    <section class="session" id="session" aria-label="الجلسة القادمة">
+      <p class="session__label" id="sessionLabel">الجلسة القادمة بعد</p>
+      <p class="session__num" id="sessionNum"><b id="daysNum">—</b><span class="session__unit" id="daysUnit">يوم</span></p>
+      <p class="session__sub" id="sessionSub">—</p>
+      <div class="session__meter" aria-hidden="true"><i id="progressBar"></i></div>
+      <p class="session__prog" id="progressText">—</p>
+    </section>
+
+    <div class="section-head">
+      <h2>جدول المستندات</h2>
+      <p id="exhibitCount">—</p>
+    </div>
+
+    <div class="exhibits" id="exhibits"></div>
+
+    <section class="verdict" id="verdict" aria-label="النطق بالحكم"></section>
+
+    <footer class="sign">
+      <div class="sign__stamp" aria-hidden="true">
+        <span class="sign__stamp-in">
+          <b>محكمة الأيام</b>
+          <i>ختم رسمي</i>
+          <b>١٦ · ٢٠٢٧</b>
+        </span>
+      </div>
+      <div class="sign__text">
+        <p class="sign__line">أُقيمت الجلسة برعاية الصداقة فقط، وبدون أي تدخل من أي جهة رسمية.</p>
+        <p class="sign__sig" id="signature">—</p>
+        <p class="sign__role">المدعي — ومحامي القضية بالنيابة عن نفسه</p>
+      </div>
+    </footer>
+
+  </main>
+
+  <p class="desk__note">الملف بيتفتح لوحده كل يوم الساعة ١٢ بالليل، بتوقيت مصر.</p>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
 
 <script src="content.js"></script>
 <script src="app.js"></script>
