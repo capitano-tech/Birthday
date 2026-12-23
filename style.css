@@ -1085,3 +1085,33 @@ mark.hl{
 .verdict .sealed__stamp{ margin:0 auto 14px; }
 .verdict.is-locked{ padding-bottom:clamp(24px, 4.4vw, 34px); }
 .verdict__when b{ color:var(--gold-lt); }
+
+
+/* ===================== فيديو/صورة يوم الحكم ===================== */
+
+.verdict__media{
+  position:relative;
+  margin:clamp(18px, 3.4vw, 24px) 0 0;
+  text-align:center;
+}
+.verdict__media .doc-media{ margin:0; }
+.verdict__media .frame{
+  border:1px solid rgba(179,134,44,.45);
+  background:#0b0908;
+  padding:6px;
+  box-shadow:0 14px 30px -22px rgba(0,0,0,.95);
+}
+.verdict__media .frame--video{ padding:0; }
+.verdict__media .frame img,
+.verdict__media .frame video{ background:#0b0908; }
+.verdict__mediaCap{
+  margin:10px 0 0;
+  font-family:var(--kufi);
+  font-size:.6rem;
+  color:rgba(223,192,122,.85);
+  line-height:1.9;
+}
+
+/* فيديو من الملف نفسه (مش يوتيوب): بنسيب نسبته الطبيعية */
+.frame--file{ background:#0b0908; }
+.frame--file video{ background:#0b0908; }

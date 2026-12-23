@@ -302,8 +302,10 @@
           + ' referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'
           + '</div></figure>';
       }
-      return '<figure class="doc-media"><div class="frame frame--video">'
-        + '<video controls playsinline preload="metadata" src="' + esc(src) + '"></video>'
+      /* #t=0.1 بتخلي المتصفح يعرض أول فريم بدل شاشة سودا */
+      var vsrc = src.indexOf('#') < 0 ? src + '#t=0.1' : src;
+      return '<figure class="doc-media"><div class="frame frame--file">'
+        + '<video controls playsinline preload="metadata" src="' + esc(vsrc) + '"></video>'
         + '</div></figure>';
     }
 
@@ -379,6 +381,22 @@
     if (NAME) text = text.replace('كل سنة وأنتِ بخير', 'كل سنة وأنتِ بخير يا ' + NAME);
     var cap = (it.day && it.day.caption) ? String(it.day.caption) : 'حكم نهائي، واجب النفاذ من أول لحظة.';
 
+    /* يوم الحكم ممكن يبقى فيه فيديو أو صورة تحت نص الحكم.
+       ينفع تحط  video: "اللينك"  من غير ما تلمس type، وينفع كمان
+       type: "video" + src زي باقي الأيام. */
+    var media = '';
+    var direct = String((it.day && it.day.video) || '').trim();
+    var mtype = String((it.day && it.day.type) || 'text').toLowerCase();
+    var mkind = direct ? 'video' : ((mtype === 'video' || mtype === 'image') ? mtype : '');
+    var msrc = direct || String((it.day && it.day.src) || '').trim();
+    if (mkind && msrc) {
+      var mcap = (it.day && it.day.videoCaption) ? String(it.day.videoCaption).trim() : '';
+      var mday = { type: mkind, src: msrc, title: (it.day && it.day.title) || 'مستند' };
+      media = '<div class="verdict__media">' + mediaHTML(mday, it.iso)
+        + (mcap ? '<p class="verdict__mediaCap">' + esc(mcap) + '</p>' : '')
+        + '</div>';
+    }
+
     if (!open) {
       return '<p class="verdict__kicker">الحكم النهائي في القضية</p>'
         + '<h2>النطق بالحكم</h2>'
@@ -394,6 +412,7 @@
       + '<p class="verdict__date">جلسة ' + esc(dateFull) + '</p>'
       + '<div class="verdict__rule" aria-hidden="true"><i></i></div>'
       + '<div class="verdict__body" id="verdictBody" data-text="' + esc(text) + '"></div>'
+      + media
       + '<p class="verdict__cap">' + esc(cap) + '</p>';
   }
 
